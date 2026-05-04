@@ -1,0 +1,66 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const projects = [
+  {
+    title: "Em breve",
+    description: "Projetos de dados e BI em desenvolvimento. Volte em breve!",
+    tags: ["Dados", "BI", "Python"],
+    status: "em breve",
+    url: "",
+  },
+];
+---
+
+<MainGridLayout title="Projetos" description="Portfólio de projetos de Dados, BI e Estratégia">
+  <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+    <div class="card-base z-10 px-9 py-6 relative w-full">
+
+      <h1 class="text-3xl font-bold mb-2 text-[var(--primary)]">Projetos</h1>
+      <p class="text-neutral-500 dark:text-neutral-400 mb-8">
+        Projetos de Dados, Business Intelligence e Estratégia que desenvolvi ou estou desenvolvendo.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {projects.map((project) => (
+          <div class="rounded-[var(--radius-large)] border border-[var(--line-color)] bg-[var(--card-bg)] p-6 flex flex-col gap-3 hover:border-[var(--primary)] transition-colors duration-200">
+
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="text-lg font-semibold text-[var(--text-primary)]">{project.title}</h2>
+              <span class:list={[
+                "text-xs px-2 py-0.5 rounded-full font-medium shrink-0",
+                project.status === "em breve"
+                  ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-500"
+                  : "bg-[oklch(0.95_0.05_var(--hue))] text-[var(--primary)]"
+              ]}>
+                {project.status}
+              </span>
+            </div>
+
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 flex-1">{project.description}</p>
+
+            <div class="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[oklch(0.95_0.05_var(--hue))] text-[var(--primary)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[var(--primary)] hover:underline mt-1 w-fit"
+              >
+                Ver projeto →
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</MainGridLayout>

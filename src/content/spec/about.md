@@ -1,9 +1,17 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+# Sobre mim
 
-::github{repo="saicaca/fuwari"}
+Olá! Sou **Andrei Moreira**, especialista em Dados, Negócios e Estratégia.
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+Este espaço é onde documento meus aprendizados, compartilho projetos e escrevo sobre temas que me interessam — de análise de dados e inteligência artificial a liderança, produtividade e saúde.
+
+## O que faço
+
+Trabalho na interseção entre dados e negócios: transformar dados brutos em decisões melhores, construir pipelines analíticos e ajudar organizações a usarem informação de forma estratégica.
+
+## Por que este site
+
+Acredito que aprender em público acelera o aprendizado. Escrever sobre o que estudo me força a entender de verdade — e talvez ajude alguém pelo caminho.
+
+## Fale comigo
+
+Você me encontra no [LinkedIn](https://www.linkedin.com/in/andrei-moreira/) ou pelo [GitHub](https://github.com/andrei-moreira).

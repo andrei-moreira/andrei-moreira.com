@@ -2,6 +2,7 @@ import { siteConfig } from "../config";
 import type I18nKey from "./i18nKey";
 import { en } from "./languages/en";
 import { es } from "./languages/es";
+import { pt } from "./languages/pt";
 import { id } from "./languages/id";
 import { ja } from "./languages/ja";
 import { ko } from "./languages/ko";
@@ -18,6 +19,8 @@ export type Translation = {
 const defaultTranslation = en;
 
 const map: { [key: string]: Translation } = {
+	pt: pt,
+	pt_br: pt,
 	es: es,
 	en: en,
 	en_us: en,
