@@ -50,7 +50,7 @@ export const navBarConfig: NavBarConfig = {
 		},
 		{
 			name: "LinkedIn",
-			url: "https://www.linkedin.com/in/andrei-moreira/", // TODO: confirmar URL do LinkedIn
+			url: "https://www.linkedin.com/in/andrei-newman-moreira/", // TODO: confirmar URL do LinkedIn
 			external: true,
 		},
 	],
@@ -64,7 +64,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "LinkedIn",
 			icon: "fa6-brands:linkedin",
-			url: "https://www.linkedin.com/in/andrei-moreira/", // TODO: confirmar URL
+			url: "https://www.linkedin.com/in/andrei-newman-moreira/", // TODO: confirmar URL
 		},
 		{
 			name: "GitHub",

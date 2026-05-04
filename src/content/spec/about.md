@@ -14,4 +14,4 @@ Acredito que aprender em público acelera o aprendizado. Escrever sobre o que es
 
 ## Fale comigo
 
-Você me encontra no [LinkedIn](https://www.linkedin.com/in/andrei-moreira/) ou pelo [GitHub](https://github.com/andrei-moreira).
+Você me encontra no [LinkedIn](https://www.linkedin.com/in/andrei-newman-moreira/) ou pelo [GitHub](https://github.com/andrei-moreira).
