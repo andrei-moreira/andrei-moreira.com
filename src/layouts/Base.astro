@@ -1,0 +1,76 @@
+---
+import { SITE, NAV } from "../data/site";
+import "../styles/site.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	type?: "website" | "article";
+	published?: Date;
+	mdPath?: string; // versão em Markdown da página (para LLMs)
+}
+const { title, description = SITE.description, image = SITE.ogImage, type = "website", published, mdPath } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href) || (href === "/blog/" && path.startsWith("/posts/")));
+---
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>{fullTitle}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	<!-- Padrão visual do cofre (00_Meta/Design/dist). theme.js ANTES do CSS para não piscar. -->
+	<script is:inline src="/ds/theme.js"></script>
+	<link rel="stylesheet" href="/ds/design.css" />
+	<link rel="preload" href="/ds/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="/ds/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+	<link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+	<link rel="sitemap" href="/sitemap-index.xml" />
+	{mdPath && <link rel="alternate" type="text/markdown" href={mdPath} />}
+	<meta property="og:type" content={type} />
+	<meta property="og:site_name" content={SITE.name} />
+	<meta property="og:locale" content="pt_BR" />
+	<meta property="og:title" content={title ?? SITE.name} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	{published && <meta property="article:published_time" content={published.toISOString()} />}
+	<slot name="head" />
+</head>
+<body class="ds" style="--c: var(--ds-c-ciano)">
+	<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+	<header class="site-header">
+		<div class="site-bar">
+			<a class="brand" href="/" aria-label="Início — Andrei Moreira">Andrei Moreira<span class="brand-dot" aria-hidden="true"></span></a>
+			<nav class="site-nav" aria-label="Principal">
+				{NAV.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+			</nav>
+			<div data-ds-theme-toggle></div>
+		</div>
+	</header>
+	<main id="conteudo" class="ds-wrap">
+		<slot />
+	</main>
+	<footer class="site-footer">
+		<div class="site-bar">
+			<span>© {new Date().getFullYear()} {SITE.name}</span>
+			<nav class="site-nav" aria-label="Contato">
+				<a href={SITE.linkedin} rel="me">LinkedIn</a>
+				<a href={SITE.github} rel="me">GitHub</a>
+				<a href={`mailto:${SITE.email}`}>E-mail</a>
+				<a href="/rss.xml">RSS</a>
+				<a href="/llms.txt" title="Versão do site para IAs">llms.txt</a>
+			</nav>
+		</div>
+	</footer>
+</body>
+</html>

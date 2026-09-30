@@ -1,25 +1,77 @@
 ---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
 
-import { getEntry, render } from "astro:content";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-import MainGridLayout from "../layouts/MainGridLayout.astro";
-
-const aboutPost = await getEntry("spec", "about");
-
-if (!aboutPost) {
-	throw new Error("About page content not found");
-}
-
-const { Content } = await render(aboutPost);
+// Texto vindo da página "Sobre mim" do WordPress (capturada em 2026-09-26).
+const areas = [
+	{
+		titulo: "Planejamento Estratégico e Comercial",
+		casos: [
+			["Gestão de P&L e maximização de resultados", "No setor financeiro, o desafio era gerenciar a rentabilidade de um portfólio complexo com mais de 10 negócios e 12 milhões de clientes. Centralizei a governança de receitas e custos, estruturando painéis de dados que deram autonomia às áreas de negócio. Ao otimizar as estratégias de aquisição e rentabilização baseadas nesses dados, contribuí para um <b>aumento de 19% no lucro operacional</b>."],
+			["Governança de vendas e eficiência", "Redesenhei os processos de Score de Qualidade (SQV) e o modelo de remuneração variável, incentivando a automação e a simplificação de regras. O resultado foi uma operação mais aderente a compliance e uma <b>redução de 11% em reclamações e erros operacionais</b>."],
+			["CRM e otimização de funil de vendas", "Apliquei visão analítica para mapear a jornada do cliente e identificar gargalos de conversão. O principal resultado foi a criação de uma cultura orientada a dados na gestão comercial, garantindo <b>visibilidade total do pipeline</b> e maior previsibilidade de receitas."],
+		],
+	},
+	{
+		titulo: "Produtos",
+		casos: [
+			["Plataforma de dados & APIs", "Como Product Manager, liderei o squad responsável por criar uma plataforma de APIs para automatizar o compartilhamento de informações com parceiros externos. Gerenciei roadmap e backlog com foco em eficiência e segurança. A entrega eliminou cerca de <b>25 h mensais de trabalho manual</b> e mitigou riscos de exposição de dados."],
+			["Softwares de planejamento & Analytics", "Na Plannera, atuei na gestão do ciclo de vida de softwares de S&amp;OP (Sales Plan) e de painéis de benchmarking para engarrafadores Coca-Cola, definindo <b>roadmap e requisitos funcionais</b> e traduzindo necessidades complexas de supply chain em features para o time de desenvolvimento."],
+		],
+	},
+	{
+		titulo: "Logística e Engenharia de Processos",
+		casos: [
+			["Transformação ágil na logística", "A operação logística de cartões precisava elevar seu nível de maturidade. Atuei na estruturação da área de Franquia Ops, introduzindo metodologias Ágeis e Lean. Liderando iniciativas Kaizen, mapeamos e redesenhamos os processos de abastecimento (As Is / To Be), garantindo <b>padronização e maior eficiência</b> na ponta."],
+		],
+	},
+	{
+		titulo: "S&OP, Demanda e Supply Chain",
+		casos: [
+			["Otimização de custos", "Liderando o projeto Múltiplo Definitivo, integrei marketing, produtos e fábrica para alterar a lógica de emissão de cartões: <b>redução de 70% no custo de produção e entrega</b> e <b>saving de 50% no orçamento</b> de fragmentação, com planejamento integrado com a fábrica."],
+			["Consultoria e previsão de vendas", "Como consultor para grandes indústrias, implantei processos de S&amp;OP e modelos estatísticos de previsão de demanda. Em média, essas iniciativas elevaram a <b>acuracidade das previsões em 8%</b>, reduzindo rupturas e o capital parado em estoque."],
+		],
+	},
+];
+const hard = ["SQL para análise de dados", "Excel & VBA", "Tableau & Power BI", "R & Python"];
+const soft = ["Visão sistêmica de negócios", "Liderança técnica & mentoria", "Resolução de problemas complexos", "Comunicação clara & didática"];
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
-</MainGridLayout>
+<Base title="Sobre" description="Trajetória, habilidades e resultados de Andrei Moreira em dados, negócios e estratégia.">
+	<div class="sobre">
+		<header class="ds-pagehead">
+			<div class="ds-eyebrow"><i class="ds-dot"></i>Minha trajetória</div>
+			<h1>Sobre mim</h1>
+		</header>
+		<p>Minha carreira é construída na intersecção entre análise de dados e estratégia de negócios. Comecei na consultoria de planejamento (S&amp;OP), onde aprendi a importância de processos sólidos, e migrei para o setor bancário e de pagamentos, liderando squads e iniciativas de Analytics.</p>
+		<p>Sou um perfil “mão na massa” com visão sistêmica. Não me limito a gerar números: meu foco é traduzir dados complexos em decisões claras que geram lucro, eficiência e retenção de clientes. Transito com facilidade entre a técnica (SQL, Python, R) e a gestão (liderança, P&amp;L, negociação).</p>
+		<p>Criei este espaço para documentar meus projetos técnicos e compartilhar aprendizados sobre liderança, produtividade e desenvolvimento humano. Acredito que a tecnologia deve servir para simplificar o complexo e potencializar as pessoas.</p>
+		<div class="pilares">
+			<span class="ds-tag">Dados &amp; BI</span><span class="ds-tag">Estratégia &amp; Negócios</span><span class="ds-tag">Processos &amp; Produtividade</span><span class="ds-tag">Liderança &amp; Gestão</span>
+		</div>
+
+		<h2>Habilidades</h2>
+		<p>Minha abordagem combina o rigor analítico — necessário para manipular dados e estruturar processos — com as habilidades humanas essenciais para liderar iniciativas e construir relacionamentos. Busco eliminar silos entre áreas, para que as decisões sejam tomadas com base em evidências, mas executadas com empatia e orientação clara para resultados.</p>
+		<div class="ds-grid">
+			<div class="ds-card"><h3>Técnica</h3><div class="skills">{hard.map((s) => <span class="ds-tag">{s}</span>)}</div></div>
+			<div class="ds-card"><h3>Perfil &amp; gestão</h3><div class="skills">{soft.map((s) => <span class="ds-tag">{s}</span>)}</div></div>
+		</div>
+
+		<h2>Experiência</h2>
+		<p>Um resumo dos desafios que assumi ao longo da carreira e dos resultados obtidos em cada atuação.</p>
+		{areas.map((a) => (
+			<section class="caso">
+				<h3 style="margin-top:var(--ds-esp-5)">{a.titulo}</h3>
+				{a.casos.map(([t, txt]) => (<><h4>{t}</h4><p set:html={txt} /></>))}
+			</section>
+		))}
+
+		<h2 id="contato">Contato</h2>
+		<dl class="fatos">
+			<dt>E-mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+			<dt>LinkedIn</dt><dd><a href={SITE.linkedin}>andrei-newman-moreira</a></dd>
+			<dt>GitHub</dt><dd><a href={SITE.github}>andrei-moreira</a></dd>
+			<dt>Base</dt><dd>{SITE.city}</dd>
+			<dt>Foco</dt><dd>Dados &amp; Estratégia</dd>
+		</dl>
+	</div>
+</Base>
